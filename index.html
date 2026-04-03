@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SENSE HUB | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="login-overlay" class="auth-wrapper">
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="logo-icon">S</div>
+                <h2>Welcome Back</h2>
+                <p>Login to access your software dashboard</p>
+            </div>
+            <div class="auth-inputs">
+                <input type="text" id="username" placeholder="Username">
+                <input type="email" id="email" placeholder="Email Address">
+                <input type="password" id="password" placeholder="Password">
+                <button class="btn-primary main-btn" onclick="login()">Enter Dashboard</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="app" class="app-layout" style="display: none;">
+        <aside class="sidebar">
+            <div class="side-logo">Ghost<span>Hub</span></div>
+            
+            <div class="sidebar-section">
+                <div class="menu-label">SOFTWARE</div>
+                <nav>
+                    <div class="nav-item active" id="tab-free" onclick="switchTab('free', this)">
+                        <span class="icon">●</span> Free Versions
+                    </div>
+                    <div class="nav-item" id="tab-paid" onclick="switchTab('paid', this)">
+                        <span class="icon">★</span> Premium Keys
+                    </div>
+                </nav>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="status-box">
+                    <div class="status-dot"></div>
+                    <span>Status: <b style="color: #2ecc71;">ONLINE</b></span>
+                </div>
+                <button class="logout-btn" onclick="logout()">Logout Session</button>
+            </div>
+        </aside>
+
+        <main class="content-area">
+            <header class="top-bar">
+                <div class="breadcrumb">Dashboard / <span id="current-tab-name">Free Versions</span></div>
+                <div class="user-profile">
+                    <div class="user-details">
+                        <span id="user-name">User</span>
+                        <small>Active Member</small>
+                    </div>
+                    <div class="avatar"></div>
+                </div>
+            </header>
+
+            <section class="main-view">
+                <div class="view-header">
+                    <h1 id="view-title">Free Software</h1>
+                    <p>Select your preferred game from the list below.</p>
+                </div>
+
+                <div id="product-grid" class="product-grid">
+                    </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
